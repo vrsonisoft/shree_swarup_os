@@ -286,13 +286,6 @@
                             <span class="font-medium dark:text-white">
                                 {{$envatoUpdateCompanySetting->license_type}}
                             </span>
-                            @if(str_contains($envatoUpdateCompanySetting->license_type, 'Regular'))
-                                <a href="{{'https://codecanyon.net/checkout/from_item/' . config('froiden_envato.envato_item_id') . '?license=extended'}}"
-                                   class="text-blue-600 hover:text-blue-700 dark:text-blue-500 dark:hover:text-blue-400 font-medium"
-                                   target="_blank">
-                                    Upgrade now
-                                </a>
-                            @endif
                         </div>
                     </div>
                 @endif

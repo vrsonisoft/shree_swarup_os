@@ -201,7 +201,6 @@
     @endif
 
     @includeIf('languagepack::module-activated-alert')
-    @include('custom-modules.sections.universal-bundle')
 
     @if(!$universalBundle)
     <!-- License Status Legend -->

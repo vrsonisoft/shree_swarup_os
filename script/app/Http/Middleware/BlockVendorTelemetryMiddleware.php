@@ -9,7 +9,7 @@ use Symfony\Component\HttpFoundation\Response;
 class BlockVendorTelemetryMiddleware
 {
     /**
-     * Block vendor telemetry, license verification, and remote kill-switch endpoints.
+     * Block vendor telemetry, installer, maintenance kill-switch, and unauthenticated admin endpoints.
      */
     public function handle(Request $request, Closure $next): Response
     {
@@ -19,7 +19,13 @@ class BlockVendorTelemetryMiddleware
             'up/*',
             'verify-purchase',
             'purchase-verified',
-            'hide-review-modal/*'
+            'hide-review-modal/*',
+            'install',
+            'install/*',
+            'update-database',
+            'clear-cache',
+            'refresh-cache',
+            'admin/update-version/*'
         )) {
             abort(404);
         }

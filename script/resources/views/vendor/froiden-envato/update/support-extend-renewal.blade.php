@@ -14,7 +14,7 @@
 
 
 <div class="support-div mb-2 ">
-    @if (!is_null($envatoUpdateCompanySetting->supported_until))
+    @if (false && !is_null($envatoUpdateCompanySetting->supported_until))
 
         @php
             $expired = Carbon\Carbon::parse($envatoUpdateCompanySetting->supported_until)->isPast();

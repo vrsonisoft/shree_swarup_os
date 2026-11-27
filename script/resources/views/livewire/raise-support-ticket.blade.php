@@ -97,12 +97,9 @@
                                 </div>
 
                                 <div class="flex">
-                                    <a href="https://froiden.freshdesk.com/support/tickets/new" target="_blank"
+                                    <a href="{{ route('superadmin.superadmin-settings.index') }}"
                                        class="inline-flex items-center px-6 py-2 bg-zinc-600 hover:bg-zinc-700 text-white text-sm font-medium rounded-lg transition-colors duration-200">
-                                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-                                        </svg>
-                                        Raise Ticket
+                                        Support Settings
                                     </a>
                                 </div>
                             </div>

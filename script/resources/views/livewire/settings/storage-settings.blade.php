@@ -39,16 +39,6 @@
                         <input type="radio" name="storage" value="digitalocean" wire:model.live="storage" class="peer sr-only">
                         <div class="p-4 border-2 rounded-lg hover:border-gray-300 peer-checked:border-skin-base transition-all duration-200 dark:border-gray-600 dark:hover:border-gray-400">
                             <div class="flex flex-col items-center gap-3">
-                                <div class="flex justify-end w-full -mb-2">
-                                    <a href="https://digitalocean.pxf.io/froiden" target="_blank" class="text-xs text-blue-500 hover:underline flex items-center gap-1">
-                                        Docs
-                                            <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                                                <polyline points="15 3 21 3 21 9"></polyline>
-                                                <line x1="10" y1="14" x2="21" y2="3"></line>
-                                            </svg>
-                                        </a>
-                                </div>
                                 <svg class="w-12 h-12" viewBox="0 0 512 512" fill="#0080FF">
                                     <path d="M256 504v-96.1c101.8 0 180.8-100.9 141.7-208-14.3-39.6-41.9-67.3-81.5-81.6-107.1-39.1-208 39.9-208 141.7H8C8 93.7 164.9-32.8 335 20.3c74.2 23.1 133.6 82.4 156.7 156.7C544.8 347.1 418.3 504 256 504zm-85.5-188.4H256v85.5h-85.5v-85.5zm-84.4 0h48.2v85.5H86.1v-85.5zm85.5-83.3h47.1v47.1h-47.1v-47.1z"/>
                                 </svg>
