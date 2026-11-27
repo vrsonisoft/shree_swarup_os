@@ -34,11 +34,6 @@
     </div>
 </div>
 
-<!-- Universal Bundle Promotion Alert -->
-<div class="px-4">
-    @livewire('dashboard.universal-bundle-alert')
-</div>
-
 <!-- Restaurant count metrics: compact row, equal-height cells -->
 <div class="grid w-full grid-cols-1 items-stretch gap-3 p-4 sm:grid-cols-2 sm:gap-3 lg:grid-cols-4">
     @livewire('dashboard.restaurantCount')

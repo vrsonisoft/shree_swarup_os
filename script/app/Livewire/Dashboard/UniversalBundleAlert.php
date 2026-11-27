@@ -14,27 +14,8 @@ class UniversalBundleAlert extends Component
 
     public function mount()
     {
-        if (!auth()->check()) {
-            $this->showAlert = false;
-            return;
-        }
-
-        // Check if user has dismissed the alert
-        $userId = auth()->user()->id;
-        $dismissed = Cache::get('universal_bundle_alert_dismissed_' . $userId, false);
-
-        if ($dismissed) {
-            $this->showAlert = false;
-            return;
-        }
-
-        // Check if UniversalBundle module is installed
-        $hasUniversalBundle = $this->checkUniversalBundleInstalled();
-
-        if (!$hasUniversalBundle) {
-            $this->showAlert = true;
-            $this->loadAvailableModules();
-        }
+        $this->showAlert = false;
+        $this->modules = [];
     }
 
     private function checkUniversalBundleInstalled()
