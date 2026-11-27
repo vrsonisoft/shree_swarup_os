@@ -237,8 +237,7 @@
 
                         <!-- Order Button -->
                         <div class="flex justify-center">
-                            <a href="https://envato.froid.works/my-account?tab=desktop-app"
-                                target="_blank"
+                            <a href="{{ route('superadmin.superadmin-settings.index') }}"
                                 class="inline-flex items-center justify-center px-6 py-3 bg-purple-600 text-white font-medium rounded-lg hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800 transition-colors">
                                 <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
@@ -253,7 +252,7 @@
                     @include('livewire.settings.partials.mobile-app-white-label', [
                         'title' => __('superadmin.whiteLabelDeliveryPartnerMobileApp'),
                         'description' => __('superadmin.whiteLabelDeliveryPartnerMobileAppDescription'),
-                        'orderUrl' => 'https://envato.froid.works/my-account?tab=partner-mobile-app',
+                        'orderUrl' => route('superadmin.superadmin-settings.index'),
                         'orderButtonText' => __('superadmin.orderWhiteLabelDeliveryPartnerMobileApp'),
                     ])
                     </div>
@@ -262,7 +261,7 @@
                     @include('livewire.settings.partials.mobile-app-white-label', [
                         'title' => __('superadmin.whiteLabelWaiterPosMobileApp'),
                         'description' => __('superadmin.whiteLabelWaiterPosMobileAppDescription'),
-                        'orderUrl' => 'https://envato.froid.works/my-account?tab=partner-mobile-app&pm_product=tabletrack_waiter_pos',
+                        'orderUrl' => route('superadmin.superadmin-settings.index'),
                         'orderButtonText' => __('superadmin.orderWhiteLabelWaiterPosMobileApp'),
                         'gradientFrom' => 'from-teal-50',
                         'gradientTo' => 'to-cyan-50',

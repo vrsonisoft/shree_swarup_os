@@ -204,7 +204,7 @@
                 @endif
 
                 <div class="mt-4">
-                    <p class="text-sm text-gray-600 dark:text-gray-300 mb-4">@lang('messages.downloadFilefromCodecanyon')</p>
+                    <p class="text-sm text-gray-600 dark:text-gray-300 mb-4">Upload module zip file to install.</p>
                     <div id="file-upload-dropzone" class="dropzone dark:bg-gray-800 dark:border-gray-600"></div>
                 </div>
             </div>
