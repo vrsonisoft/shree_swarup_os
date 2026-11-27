@@ -41,6 +41,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
         // Add CORS middleware globally to handle all CORS requests
         $middleware->prepend(\App\Http\Middleware\CorsMiddleware::class);
+        $middleware->prepend(\App\Http\Middleware\BlockVendorTelemetryMiddleware::class);
     })
 
     ->withExceptions(function (Exceptions $exceptions) {

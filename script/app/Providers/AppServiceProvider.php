@@ -220,22 +220,5 @@ class AppServiceProvider extends ServiceProvider
         }
 
         // Model::preventLazyLoading(app()->environment('development'));
-
-        // Block vendor Froiden telemetry, license verification, and remote kill-switch routes
-        $this->app->booted(function () {
-            $router = $this->app['router'];
-            foreach ([
-                '/check-env',
-                '/down/{hash}',
-                '/up/{hash}',
-                '/verify-purchase',
-                '/purchase-verified',
-                '/hide-review-modal/{type}',
-            ] as $uri) {
-                $router->any($uri, function () {
-                    abort(404);
-                });
-            }
-        });
     }
 }
