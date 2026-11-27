@@ -1,7 +1,7 @@
 
     @php
         $universal = \Nwidart\Modules\Facades\Module::find('UniversalBundle');
-        $plugins = \Froiden\Envato\Functions\EnvatoUpdate::plugins();
+        $plugins = [];
         $versionArray = [];
 
       foreach ($plugins as $value) {
@@ -11,7 +11,7 @@
       $version = $versionArray;
     @endphp
 
-    @if ($universal && config(strtolower($universal) . '.envato_item_id'))
+    @if ($universal && config(strtolower($universal) . '.envato_item_id') && isset($version[config(strtolower($universal) . '.envato_item_id')]))
       @if ($version[config(strtolower($universal) . '.envato_item_id')] > \Illuminate\Support\Facades\File::get($universal->getPath() . '/version.txt') && (config(strtolower($universal) . '.setting')::first()?->notify_update))
         <x-alert type="info">
             <div class="flex justify-between items-center w-full">
@@ -37,7 +37,7 @@
         @endphp
         @foreach($allModules as $key=>$module)
 
-            @if (config(strtolower($module) . '.envato_item_id') && $version[config(strtolower($module) . '.envato_item_id')] > \Illuminate\Support\Facades\File::get($module->getPath() . '/version.txt') && (config(strtolower($module) . '.setting')::first()?->notify_update))
+            @if (config(strtolower($module) . '.envato_item_id') && isset($version[config(strtolower($module) . '.envato_item_id')]) && $version[config(strtolower($module) . '.envato_item_id')] > \Illuminate\Support\Facades\File::get($module->getPath() . '/version.txt') && (config(strtolower($module) . '.setting')::first()?->notify_update))
 
                 <x-alert type="info">
                     <div class="flex justify-between items-center w-full">

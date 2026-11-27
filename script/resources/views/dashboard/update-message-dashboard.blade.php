@@ -1,7 +1,7 @@
 
 {{--@if (global_setting()->system_update == 1)--}}
     @php
-        $updateVersionInfo = \Froiden\Envato\Functions\EnvatoUpdate::updateVersionInfo();
+        $updateVersionInfo = [];
     @endphp
     @if (isset($updateVersionInfo['lastVersion']))
         <x-alert type="info">
