@@ -25,7 +25,11 @@
         </div>
     @else
         <div class="flex w-full flex-col p-4">
-            @php($updateVersionInfo = \Froiden\Envato\Functions\EnvatoUpdate::updateVersionInfo())
+            @php($updateVersionInfo = [
+                'appVersion' => trim(@file_get_contents(public_path('version.txt')) ?: '1.0'),
+                'laravelVersion' => app()::VERSION,
+                'updateInfo' => '',
+            ])
 
             @include('vendor.froiden-envato.update.update_blade')
             @include('vendor.froiden-envato.update.version_info')

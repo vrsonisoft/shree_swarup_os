@@ -2,9 +2,9 @@
 
 $PRODUCT = 'tabletrack';
 $ENVATO_ID = 55116396;
-$PRODUCT_URL = 'https://1.envato.market/tabletrack';
-$UPDATE_DOMAIN = 'https://froiden-update-hub.s3.ap-south-1.amazonaws.com';
-$VERIFY_DOMAIN = 'https://envato.froid.works';
+$PRODUCT_URL = '';
+$UPDATE_DOMAIN = '';
+$VERIFY_DOMAIN = '';
 
 return [
 

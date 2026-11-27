@@ -132,7 +132,7 @@
     @include('vendor.froiden-envato.plugins')
 
     <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/2.2.4/jquery.min.js"></script>
-    <script src="//envato.froid.works/plugins/froiden-helper/helper.js"></script>
+    <script src="{{ asset('vendor/froiden-helper/helper.js') }}"></script>
 
     <script>
         function validateCode() {

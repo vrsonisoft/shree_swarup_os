@@ -1,5 +1,5 @@
 @php
-     $modules = collect(\Froiden\Envato\Functions\EnvatoUpdate::plugins())->sortByDesc('number_of_sales');
+    $modules = collect([]);
 @endphp
 @if($modules->count() > 0)
 <div class="bg-gradient-to-b from-gray-50 to-white py-10">

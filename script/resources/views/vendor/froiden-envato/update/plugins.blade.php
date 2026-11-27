@@ -33,7 +33,7 @@
     $notInstalledModules = [];
 
     if(!$universal){
-        $plugins = \Froiden\Envato\Functions\EnvatoUpdate::plugins();
+        $plugins = [];
 
         if (empty($plugins)) {
             $plugins = [];

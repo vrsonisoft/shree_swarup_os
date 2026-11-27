@@ -51,7 +51,7 @@ class CustomModuleController extends Controller
 
         $this->view = 'custom-modules.ajax.custom';
         $this->activeTab = 'custom';
-        $this->plugins = collect(EnvatoUpdate::plugins());
+        $this->plugins = collect([]);
 
         if (request()->ajax()) {
             $html = view($this->view, $this->data)->render();

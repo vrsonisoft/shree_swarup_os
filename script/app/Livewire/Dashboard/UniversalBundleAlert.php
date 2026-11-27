@@ -58,24 +58,7 @@ class UniversalBundleAlert extends Component
 
     private function loadAvailableModules()
     {
-        try {
-            $plugins = \Froiden\Envato\Functions\EnvatoUpdate::plugins();
-
-            if (empty($plugins)) {
-                $plugins = [];
-            }
-
-            $showModules = [];
-            foreach ($plugins as $item) {
-                if (!str_contains($item['product_name'], 'Universal')) {
-                    $showModules[] = $item;
-                }
-            }
-
-            $this->modules = $showModules;
-        } catch (\Exception $e) {
-            $this->modules = [];
-        }
+        $this->modules = [];
     }
 
 
