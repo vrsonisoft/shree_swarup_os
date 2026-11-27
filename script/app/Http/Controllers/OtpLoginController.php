@@ -78,6 +78,19 @@ class OtpLoginController extends Controller
             'otp_combined' => 'required|string|size:6'
         ]);
 
+        $throttleKey = 'otp_fail_' . sha1(strtolower($request->email) . '|' . $request->ip());
+        $attempts = (int) cache()->get($throttleKey, 0);
+
+        if ($attempts >= 5) {
+            // Invalidate the OTP to prevent further brute force attempts
+            Otp::where('identifier', $request->email)
+                ->where('type', 'login')
+                ->update(['used' => true]);
+
+            return back()->withErrors(['otp' => 'Too many failed OTP attempts. This OTP has been invalidated for security. Please request a new OTP.'])
+                        ->with('email', $request->email);
+        }
+
         $otpRecord = Otp::where('identifier', $request->email)
                        ->where('token', $request->otp_combined)
                        ->where('type', 'login')
@@ -86,10 +99,15 @@ class OtpLoginController extends Controller
                        ->first();
 
         if (!$otpRecord) {
-            return back()->withErrors(['otp' => __('messages.invalidOrExpiredOtp')])
+            cache()->put($throttleKey, $attempts + 1, now()->addMinutes(10));
+            $remaining = max(0, 5 - ($attempts + 1));
+            return back()->withErrors(['otp' => __('messages.invalidOrExpiredOtp') . ($remaining > 0 ? " ($remaining attempts remaining)" : '')])
                         ->with('otp_sent', true)
                         ->with('email', $request->email);
         }
+
+        // Reset failed attempt counter on success
+        cache()->forget($throttleKey);
 
         // Mark OTP as used
         $otpRecord->update(['used' => true]);

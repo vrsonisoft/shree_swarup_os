@@ -105,7 +105,7 @@ class EnsurePartnerApiAuthenticated
             }
         }
 
-        if (env('DEMO_DELIVERY_OTP', true) || app()->environment('demo')) {
+        if (app()->environment('demo') && env('DEMO_DELIVERY_OTP', false)) {
             $executive = DeliveryExecutive::where('is_online', true)->first()
                 ?? DeliveryExecutive::first();
 

@@ -28,7 +28,6 @@ return Application::configure(basePath: dirname(__DIR__))
             '*_webhook',
             '*-webhook',
             '*/billing-verify-webhook/*',
-            'custom-modules/*',
             '*/save-paypal-webhook/*',
             '*/payfast-notification/*',
             'tlync/success',

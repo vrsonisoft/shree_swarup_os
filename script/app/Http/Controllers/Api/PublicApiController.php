@@ -207,10 +207,18 @@ class PublicApiController extends Controller
 
     /**
      * GET /api/v1/public/inquiries
-     * Fetch list of inquiries (Public/Admin API)
+     * Fetch list of inquiries (Admin Only - Protected)
      */
     public function getInquiries(Request $request)
     {
+        // Strict Admin Authentication Check
+        if (!auth()->check()) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Unauthorized. Administrator authentication required.'
+            ], 401);
+        }
+
         try {
             $query = Contact::query();
 
@@ -235,10 +243,18 @@ class PublicApiController extends Controller
 
     /**
      * GET /api/v1/public/subscribers
-     * Fetch list & count of newsletter subscribers
+     * Fetch list & count of newsletter subscribers (Admin Only - Protected)
      */
     public function getSubscribers()
     {
+        // Strict Admin Authentication Check
+        if (!auth()->check()) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Unauthorized. Administrator authentication required.'
+            ], 401);
+        }
+
         try {
             $subscribers = DB::table('subscribes')->latest()->get();
 

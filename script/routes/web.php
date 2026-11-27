@@ -136,15 +136,15 @@ Route::get('/flutterwave/callback', [FlutterwaveController::class, 'paymentCallb
 
 // OTP Login Routes
 Route::get('/otp-login', [OtpLoginController::class, 'showOtpLoginForm'])->name('otp.login');
-Route::post('/otp/send', [OtpLoginController::class, 'sendOtp'])->name('otp.send');
-Route::post('/otp/verify', [OtpLoginController::class, 'verifyOtp'])->name('otp.verify');
-Route::post('/otp/resend', [OtpLoginController::class, 'resendOtp'])->name('otp.resend');
+Route::post('/otp/send', [OtpLoginController::class, 'sendOtp'])->middleware('throttle:3,1')->name('otp.send');
+Route::post('/otp/verify', [OtpLoginController::class, 'verifyOtp'])->middleware('throttle:5,1')->name('otp.verify');
+Route::post('/otp/resend', [OtpLoginController::class, 'resendOtp'])->middleware('throttle:3,1')->name('otp.resend');
 
 Route::prefix('delivery')->name('delivery.')->group(function () {
     Route::get('/login', [DeliveryExecutiveAuthController::class, 'showOtpLoginForm'])->name('login');
-    Route::post('/otp/send', [DeliveryExecutiveAuthController::class, 'sendOtp'])->name('otp.send');
-    Route::post('/otp/verify', [DeliveryExecutiveAuthController::class, 'verifyOtp'])->name('otp.verify');
-    Route::post('/otp/resend', [DeliveryExecutiveAuthController::class, 'resendOtp'])->name('otp.resend');
+    Route::post('/otp/send', [DeliveryExecutiveAuthController::class, 'sendOtp'])->middleware('throttle:3,1')->name('otp.send');
+    Route::post('/otp/verify', [DeliveryExecutiveAuthController::class, 'verifyOtp'])->middleware('throttle:5,1')->name('otp.verify');
+    Route::post('/otp/resend', [DeliveryExecutiveAuthController::class, 'resendOtp'])->middleware('throttle:3,1')->name('otp.resend');
 
     Route::middleware(EnsureDeliveryExecutiveAuthenticated::class)->group(function () {
         Route::get('/dashboard', [DeliveryPortalController::class, 'dashboard'])->name('dashboard');
@@ -299,12 +299,11 @@ Route::middleware(['auth', config('jetstream.auth_session'), 'verified', SuperAd
         Route::post('app-update/deleteFile', [GlobalSettingController::class, 'deleteFile'])->name('app-update.deleteFile');
         Route::resource('app-update', GlobalSettingController::class);
         Route::post('custom-modules/verify-purchase', [CustomModuleController::class, 'verifyingModulePurchase'])->name('custom-modules.verify_purchase');
-        Route::resource('custom-modules', CustomModuleController::class)->except(['update']);
+        Route::resource('custom-modules', CustomModuleController::class);
         Route::resource('tutorial-categories', TutorialCategoryController::class);
         Route::get('tutorial-sub-categories/by-category/{category}', [\App\Http\Controllers\SuperAdmin\TutorialSubCategoryController::class, 'getByCategory'])->name('tutorial-sub-categories.by-category');
         Route::resource('tutorial-sub-categories', \App\Http\Controllers\SuperAdmin\TutorialSubCategoryController::class);
         Route::resource('tutorials', TutorialController::class);
-        Route::put('custom-modules/{custom_module}', [CustomModuleController::class, 'update'])->withoutMiddleware('csrf')->name('custom-modules.update');
 
 
         Route::resource('landing-sites', LandingSiteController::class);

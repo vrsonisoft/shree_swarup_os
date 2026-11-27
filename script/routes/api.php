@@ -87,8 +87,6 @@ Route::prefix('v1/public')->group(function () {
     Route::get('/packages', [PublicApiController::class, 'getPackages']);
     Route::post('/inquiry', [PublicApiController::class, 'submitInquiry']);
     Route::post('/subscribe', [PublicApiController::class, 'subscribeNewsletter']);
-    Route::get('/inquiries', [PublicApiController::class, 'getInquiries']);
-    Route::get('/subscribers', [PublicApiController::class, 'getSubscribers']);
     Route::get('/tutorials', [PublicApiController::class, 'getTutorials']);
     Route::get('/tutorials/categories', [PublicApiController::class, 'getTutorialCategories']);
     Route::get('/tutorials/{slug}', [PublicApiController::class, 'getTutorialDetail']);
